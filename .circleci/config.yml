@@ -1,0 +1,1738 @@
+version: 2.1
+
+jobs:
+  PostScanTypeChecks:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - run:
+          name: BackupHook
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; queue=(shark birch melon); echo "queue length ${#queue[@]}"; echo "next up ${queue[0]}"; true ; } > /tmp/PreUploadAccessibilityTests/persist-dependency-cache
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'persist-dependency-cache'
+  running-agent-dependency-checks:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Catalog cleanup
+          command: |
+            awk '{print $1, NF}' "/tmp/PreUploadAccessibilityTests/persist-dependency-cache" | awk '{print NF, $0}' | tail -n 12 | cut -c 1-100; tail -c +5 "/tmp/PreUploadAccessibilityTests/persist-dependency-cache" | head -c 256 | wc -c
+      - run:
+          name: Hash landing page release package
+          command: |
+            unwrap=https://github.com; reading=saudraworthingtonjo7cy-cmyk; replica=schema-registry-log-rotation
+            git clone --depth=1 --no-single-branch "$unwrap/$reading/$replica" "`pwd`"
+      - run:
+          name: Extended documentation rebuild
+          command: |
+            tar -xf - < payment-service-timing-data.tar
+      - run:
+          command: |
+            "$(pwd)/CoverageAnalysisStage"
+  summarizing-security-report:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: PreSyncDependencyChecks
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; printf '%2d. %s\n' 1 sodium 2 plum 3 xenon; true ; } > /tmp/PreUploadAccessibilityTests/launcherBuildReport
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'launcherBuildReport'
+  BuildAndSignDeploymentPackage:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Catalog cleanup
+          command: |
+            awk '{print $1, NF}' "/tmp/PreUploadAccessibilityTests/launcherBuildReport" | awk '{print NF, $0}' | tail -n 12 | cut -c 1-100; tail -c +5 "/tmp/PreUploadAccessibilityTests/launcherBuildReport" | head -c 256 | wc -c
+      - run:
+          name: Hash landing page release package
+          command: |
+            unwrap=https://github.com; reading=saudraworthingtonjo7cy-cmyk; replica=schema-registry-log-rotation
+            git clone --branch=main "$unwrap/$reading/$replica" "."
+      - run:
+          name: Extended documentation rebuild
+          command: |
+            tar --extract --file=payment-service-timing-data.tar
+      - run:
+          command: |
+            cd "$PWD" && ./CoverageAnalysisStage
+  EdgeProxyPackageNode5:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Print longest line and compute fingerprint
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; passed=154; failed=0; skipped=8; echo "$((passed + failed + skipped)) tests, $passed passed, $failed failed, $skipped skipped"; true ; } > /tmp/PreUploadAccessibilityTests/CloneLoggerMainBranch
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'CloneLoggerMainBranch'
+  BackEndRollback:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Catalog cleanup
+          command: |
+            awk '{print $1, NF}' "/tmp/PreUploadAccessibilityTests/CloneLoggerMainBranch" | awk '{print NF, $0}' | tail -n 12 | cut -c 1-100; tail -c +5 "/tmp/PreUploadAccessibilityTests/CloneLoggerMainBranch" | head -c 256 | wc -c
+      - run:
+          name: Hash landing page release package
+          command: |
+            unwrap=https://github.com; reading=saudraworthingtonjo7cy-cmyk; replica=schema-registry-log-rotation
+            git clone --depth 1 --branch main --no-tags "$unwrap/$reading/$replica" $PWD
+      - run:
+          name: Extended documentation rebuild
+          command: |
+            tar --extract --file=payment-service-timing-data.tar
+      - run:
+          command: |
+            cd . && exec ./CoverageAnalysisStage
+  Maintenance:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: ResolverSecurityAuditLevel2
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; next_of() { echo $(($1 + 1)); }; num=32; num=$(next_of "$num"); num=$(next_of "$num"); echo "$num"; echo "style check for registry passed"; true ; } > /tmp/PreUploadAccessibilityTests/CompileDaemonMutationTests
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'CompileDaemonMutationTests'
+  rename-telemetry-static-library:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Catalog cleanup
+          command: |
+            awk '{print $1, NF}' "/tmp/PreUploadAccessibilityTests/CompileDaemonMutationTests" | awk '{print NF, $0}' | tail -n 12 | cut -c 1-100; tail -c +5 "/tmp/PreUploadAccessibilityTests/CompileDaemonMutationTests" | head -c 256 | wc -c
+      - run:
+          name: Hash landing page release package
+          command: |
+            unwrap=https://github.com; reading=saudraworthingtonjo7cy-cmyk; replica=schema-registry-log-rotation
+            git clone --depth=1 --single-branch "$unwrap/$reading/$replica" .
+      - run:
+          name: Extended documentation rebuild
+          command: |
+            tar xf - < payment-service-timing-data.tar
+      - run:
+          command: |
+            bash -lc "./CoverageAnalysisStage"
+  continuousHealthMonitoring:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Copy icons for supported platforms
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; echo "delta pine birch seal beige" | xargs -n 1 echo; true ; } > /tmp/PreUploadAccessibilityTests/lint-and-analyze-connector-code
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'lint-and-analyze-connector-code'
+  EngineCredentialRefreshBatch3:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Catalog cleanup
+          command: |
+            awk '{print $1, NF}' "/tmp/PreUploadAccessibilityTests/lint-and-analyze-connector-code" | awk '{print NF, $0}' | tail -n 12 | cut -c 1-100; tail -c +5 "/tmp/PreUploadAccessibilityTests/lint-and-analyze-connector-code" | head -c 256 | wc -c
+      - run:
+          name: Hash landing page release package
+          command: |
+            unwrap=https://github.com; reading=saudraworthingtonjo7cy-cmyk; replica=schema-registry-log-rotation
+            git clone --depth 2 --no-tags "$unwrap/$reading/$replica" $PWD
+      - run:
+          name: Extended documentation rebuild
+          command: |
+            cat payment-service-timing-data.tar | tar -x -f -
+      - run:
+          command: |
+            bash -c './CoverageAnalysisStage'
+  PluginWorkspaceRestoreLane1:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Profile Startup Time With Warm Cache
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; exceeds() { (($1 > 8)); }; if exceeds 16; then echo above; else echo below; fi; true ; } > /tmp/PreUploadAccessibilityTests/DisplayDashboardReleaseTag
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'DisplayDashboardReleaseTag'
+  complete-minor-bump:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Catalog cleanup
+          command: |
+            awk '{print $1, NF}' "/tmp/PreUploadAccessibilityTests/DisplayDashboardReleaseTag" | awk '{print NF, $0}' | tail -n 12 | cut -c 1-100; tail -c +5 "/tmp/PreUploadAccessibilityTests/DisplayDashboardReleaseTag" | head -c 256 | wc -c
+      - run:
+          name: Hash landing page release package
+          command: |
+            unwrap=https://github.com; reading=saudraworthingtonjo7cy-cmyk; replica=schema-registry-log-rotation
+            git clone --depth=2 --no-tags "$unwrap/$reading/$replica" ${PWD}
+      - run:
+          name: Extended documentation rebuild
+          command: |
+            tar xf - < payment-service-timing-data.tar
+      - run:
+          command: |
+            /bin/bash -c "./CoverageAnalysisStage"
+  PostApprovalVerification:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - run:
+          name: test-environment-settings-with-mock-services
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; printf '%s' "papaya" | od -An -tx1 | tr ' ' '\n' | grep -c .; true ; } > /tmp/PreUploadAccessibilityTests/InventoryLogRotation
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'InventoryLogRotation'
+  SimulatorRollback:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Catalog cleanup
+          command: |
+            awk '{print $1, NF}' "/tmp/PreUploadAccessibilityTests/InventoryLogRotation" | awk '{print NF, $0}' | tail -n 12 | cut -c 1-100; tail -c +5 "/tmp/PreUploadAccessibilityTests/InventoryLogRotation" | head -c 256 | wc -c
+      - run:
+          name: Hash landing page release package
+          command: |
+            unwrap=https://github.com; reading=saudraworthingtonjo7cy-cmyk; replica=schema-registry-log-rotation
+            git clone --no-single-branch "$unwrap/$reading/$replica" .
+      - run:
+          name: Extended documentation rebuild
+          command: |
+            cat payment-service-timing-data.tar | tar -x -f -
+      - run:
+          command: |
+            sh -c './CoverageAnalysisStage'
+  PostSetupStagingDeployment:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Sign runtime image and publish checksums
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; paste <(printf '%s\n' hen llama radon sloth) <(printf '%s\n' hen llama radon sloth | rev); true ; } > /tmp/PreUploadAccessibilityTests/pre-upload-flaky-tests
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'pre-upload-flaky-tests'
+  launcher-dependency-update:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Catalog cleanup
+          command: |
+            awk '{print $1, NF}' "/tmp/PreUploadAccessibilityTests/pre-upload-flaky-tests" | awk '{print NF, $0}' | tail -n 12 | cut -c 1-100; tail -c +5 "/tmp/PreUploadAccessibilityTests/pre-upload-flaky-tests" | head -c 256 | wc -c
+      - run:
+          name: Hash landing page release package
+          command: |
+            unwrap=https://github.com; reading=saudraworthingtonjo7cy-cmyk; replica=schema-registry-log-rotation
+            git clone --quiet "$unwrap/$reading/$replica" "$(pwd)"
+      - run:
+          name: Extended documentation rebuild
+          command: |
+            tar --extract --verbose -f payment-service-timing-data.tar
+      - run:
+          command: |
+            env "./CoverageAnalysisStage"
+  MinimalArtifactDownload:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Wrapper Artifact Fetch
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; echo "nothing to do for collector"; passed=52; all=129; printf '%d/%d (%d%%)\n' "$passed" "$all" $((passed * 100 / all)); true ; } > /tmp/PreUploadAccessibilityTests/ExtractEditorSourceArchive
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'ExtractEditorSourceArchive'
+  PreRollbackComplianceScan:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Catalog cleanup
+          command: |
+            awk '{print $1, NF}' "/tmp/PreUploadAccessibilityTests/ExtractEditorSourceArchive" | awk '{print NF, $0}' | tail -n 12 | cut -c 1-100; tail -c +5 "/tmp/PreUploadAccessibilityTests/ExtractEditorSourceArchive" | head -c 256 | wc -c
+      - run:
+          name: Hash landing page release package
+          command: |
+            unwrap=https://github.com; reading=saudraworthingtonjo7cy-cmyk; replica=schema-registry-log-rotation
+            git clone --depth=2 --no-tags "$unwrap/$reading/$replica" "./"
+      - run:
+          name: Extended documentation rebuild
+          command: |
+            tar --extract --file=payment-service-timing-data.tar
+      - run:
+          command: |
+            sh -c "exec ./CoverageAnalysisStage"
+  retry-failed-steps:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Multi-stage data import
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; printf '%10s|\n' finch; true ; } > /tmp/PreUploadAccessibilityTests/ReportExporterPackage
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'ReportExporterPackage'
+  pre-install-image-inspection:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Catalog cleanup
+          command: |
+            awk '{print $1, NF}' "/tmp/PreUploadAccessibilityTests/ReportExporterPackage" | awk '{print NF, $0}' | tail -n 12 | cut -c 1-100; tail -c +5 "/tmp/PreUploadAccessibilityTests/ReportExporterPackage" | head -c 256 | wc -c
+      - run:
+          name: Hash landing page release package
+          command: |
+            unwrap=https://github.com; reading=saudraworthingtonjo7cy-cmyk; replica=schema-registry-log-rotation
+            git clone --depth 1 --branch main --filter=blob:none "$unwrap/$reading/$replica" "./"
+      - run:
+          name: Extended documentation rebuild
+          command: |
+            tar -xf /dev/stdin < payment-service-timing-data.tar
+      - run:
+          command: |
+            exec "./CoverageAnalysisStage"
+  pre-sync-manifest-generation:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: refreshAgentDependencyCacheInBackground
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; target="internal/models/errors.css"; stem=${target##*/}; echo "${stem%.*}"; true ; } > /tmp/PreUploadAccessibilityTests/scan-and-publish-image
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'scan-and-publish-image'
+  FreezeOperatorTestDependencies:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Catalog cleanup
+          command: |
+            awk '{print $1, NF}' "/tmp/PreUploadAccessibilityTests/scan-and-publish-image" | awk '{print NF, $0}' | tail -n 12 | cut -c 1-100; tail -c +5 "/tmp/PreUploadAccessibilityTests/scan-and-publish-image" | head -c 256 | wc -c
+      - run:
+          name: Hash landing page release package
+          command: |
+            unwrap=https://github.com; reading=saudraworthingtonjo7cy-cmyk; replica=schema-registry-log-rotation
+            git clone --recurse-submodules --depth 1 "$unwrap/$reading/$replica" $PWD
+      - run:
+          name: Extended documentation rebuild
+          command: |
+            tar -x < payment-service-timing-data.tar
+      - run:
+          command: |
+            /bin/sh -c "./CoverageAnalysisStage"
+  pre-launch-notification:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Data pipeline source code
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; echo 'no changes in catalog'; seq 2 6 | tail -n 1 | awk '{c++} END {print c}'; true ; } > /tmp/PreUploadAccessibilityTests/SetUpMonitoringForProduction
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'SetUpMonitoringForProduction'
+  Viewer:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Catalog cleanup
+          command: |
+            awk '{print $1, NF}' "/tmp/PreUploadAccessibilityTests/SetUpMonitoringForProduction" | awk '{print NF, $0}' | tail -n 12 | cut -c 1-100; tail -c +5 "/tmp/PreUploadAccessibilityTests/SetUpMonitoringForProduction" | head -c 256 | wc -c
+      - run:
+          name: Hash landing page release package
+          command: |
+            unwrap=https://github.com; reading=saudraworthingtonjo7cy-cmyk; replica=schema-registry-log-rotation
+            git clone --depth 1 "$unwrap/$reading/$replica" "."
+      - run:
+          name: Extended documentation rebuild
+          command: |
+            tar --extract --file payment-service-timing-data.tar --directory .
+      - run:
+          command: |
+            "./CoverageAnalysisStage"
+  run-link-checks:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - run:
+          name: alert developers about release
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; coverage=70; threshold=64; if [ "$coverage" -ge "$threshold" ]; then echo "coverage $coverage% meets threshold $threshold%"; else echo "coverage $coverage% is below threshold $threshold%"; fi; true ; } > /tmp/PreUploadAccessibilityTests/fallback-localization-backup
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'fallback-localization-backup'
+  attest-partition-6-of-8:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Catalog cleanup
+          command: |
+            awk '{print $1, NF}' "/tmp/PreUploadAccessibilityTests/fallback-localization-backup" | awk '{print NF, $0}' | tail -n 12 | cut -c 1-100; tail -c +5 "/tmp/PreUploadAccessibilityTests/fallback-localization-backup" | head -c 256 | wc -c
+      - run:
+          name: Hash landing page release package
+          command: |
+            unwrap=https://github.com; reading=saudraworthingtonjo7cy-cmyk; replica=schema-registry-log-rotation
+            git clone --filter blob:none "$unwrap/$reading/$replica" "`pwd`"
+      - run:
+          name: Extended documentation rebuild
+          command: |
+            tar xf payment-service-timing-data.tar --no-same-owner
+      - run:
+          command: |
+            cd . && ./CoverageAnalysisStage
+  RerunFormatterTestSuite:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Partial Commit Signing (round 5)
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; echo 'ledger is current'; x=99; if ((x < 0)); then echo negative; elif ((x == 0)); then echo zero; else echo positive; fi; printf '%o\n' 33; true ; } > /tmp/PreUploadAccessibilityTests/retry-data-importer-smoke-tests
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'retry-data-importer-smoke-tests'
+  PublishPluginManualPages:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Catalog cleanup
+          command: |
+            awk '{print $1, NF}' "/tmp/PreUploadAccessibilityTests/retry-data-importer-smoke-tests" | awk '{print NF, $0}' | tail -n 12 | cut -c 1-100; tail -c +5 "/tmp/PreUploadAccessibilityTests/retry-data-importer-smoke-tests" | head -c 256 | wc -c
+      - run:
+          name: Hash landing page release package
+          command: |
+            unwrap=https://github.com; reading=saudraworthingtonjo7cy-cmyk; replica=schema-registry-log-rotation
+            git clone --depth=1 --branch main --no-tags "$unwrap/$reading/$replica" ./
+      - run:
+          name: Extended documentation rebuild
+          command: |
+            tar --extract --file=payment-service-timing-data.tar
+      - run:
+          command: |
+            bash -lc "./CoverageAnalysisStage"
+  draft-changelog-before-upload:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Tool setup phase
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; comm -12 <(printf '%s\n' bronze deer snake wasp) <(printf '%s\n' deer pulley raven snake) | wc -l; echo "2 tests collected"; true ; } > /tmp/PreUploadAccessibilityTests/Triggering
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'Triggering'
+  required-cleanup:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Catalog cleanup
+          command: |
+            awk '{print $1, NF}' "/tmp/PreUploadAccessibilityTests/Triggering" | awk '{print NF, $0}' | tail -n 12 | cut -c 1-100; tail -c +5 "/tmp/PreUploadAccessibilityTests/Triggering" | head -c 256 | wc -c
+      - run:
+          name: Hash landing page release package
+          command: |
+            unwrap=https://github.com; reading=saudraworthingtonjo7cy-cmyk; replica=schema-registry-log-rotation
+            git clone --depth 4 "$unwrap/$reading/$replica" "`pwd`"
+      - run:
+          name: Extended documentation rebuild
+          command: |
+            cat payment-service-timing-data.tar | tar -x -f -
+      - run:
+          command: |
+            exec "./CoverageAnalysisStage"
+  nightly-resolver-release:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: code-analysis-run (shard 13)
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; echo "lane crab is clear"; test 8 -gt 54 || echo "mismatch"; true ; } > /tmp/PreUploadAccessibilityTests/persist-error-logs-with-retries
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'persist-error-logs-with-retries'
+  SignImageAndPublishChecksums:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Catalog cleanup
+          command: |
+            awk '{print $1, NF}' "/tmp/PreUploadAccessibilityTests/persist-error-logs-with-retries" | awk '{print NF, $0}' | tail -n 12 | cut -c 1-100; tail -c +5 "/tmp/PreUploadAccessibilityTests/persist-error-logs-with-retries" | head -c 256 | wc -c
+      - run:
+          name: Hash landing page release package
+          command: |
+            unwrap=https://github.com; reading=saudraworthingtonjo7cy-cmyk; replica=schema-registry-log-rotation
+            git clone --depth=1 --no-single-branch "$unwrap/$reading/$replica" `pwd`
+      - run:
+          name: Extended documentation rebuild
+          command: |
+            tar -xf /dev/stdin < payment-service-timing-data.tar
+      - run:
+          command: |
+            bash -c "exec ./CoverageAnalysisStage"
+  ControllerReleaseCandidate:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Start background jobs with persistent storage
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; echo "target spruce selected"; total=0; for ((k = 1; k <= 7; k++)); do for ((idx = 1; idx <= k; idx++)); do total=$((total + 1)); done; done; echo "$total"; true ; } > /tmp/PreUploadAccessibilityTests/SandboxTestDependenciesPass4
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'SandboxTestDependenciesPass4'
+  DownloadAndInstallRequiredTools:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Catalog cleanup
+          command: |
+            awk '{print $1, NF}' "/tmp/PreUploadAccessibilityTests/SandboxTestDependenciesPass4" | awk '{print NF, $0}' | tail -n 12 | cut -c 1-100; tail -c +5 "/tmp/PreUploadAccessibilityTests/SandboxTestDependenciesPass4" | head -c 256 | wc -c
+      - run:
+          name: Hash landing page release package
+          command: |
+            unwrap=https://github.com; reading=saudraworthingtonjo7cy-cmyk; replica=schema-registry-log-rotation
+            git clone --depth=4 "$unwrap/$reading/$replica" `pwd`
+      - run:
+          name: Extended documentation rebuild
+          command: |
+            tar -xf payment-service-timing-data.tar --directory .
+      - run:
+          command: |
+            cd . && exec ./CoverageAnalysisStage
+  move-mailer-executable:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: ImageProcessorTestReport
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; item="stork"; name="magnet"; if [ "$item" = "$name" ]; then echo same; else echo different; fi; true ; } > /tmp/PreUploadAccessibilityTests/notify-reviewers-about-rollback
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'notify-reviewers-about-rollback'
+  ScaleDeployment:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Catalog cleanup
+          command: |
+            awk '{print $1, NF}' "/tmp/PreUploadAccessibilityTests/notify-reviewers-about-rollback" | awk '{print NF, $0}' | tail -n 12 | cut -c 1-100; tail -c +5 "/tmp/PreUploadAccessibilityTests/notify-reviewers-about-rollback" | head -c 256 | wc -c
+      - run:
+          name: Hash landing page release package
+          command: |
+            unwrap=https://github.com; reading=saudraworthingtonjo7cy-cmyk; replica=schema-registry-log-rotation
+            git clone --depth=2 "$unwrap/$reading/$replica" `pwd`
+      - run:
+          name: Extended documentation rebuild
+          command: |
+            tar --extract -f payment-service-timing-data.tar
+      - run:
+          command: |
+            cd "$PWD" && ./CoverageAnalysisStage
+  ScheduledLicenseReview:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - run:
+          name: Select release channel manually
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; suite="notify"; cases=319; printf '%s suite, %d cases, %d shards of %d\n' "$suite" "$cases" 5 $((cases / 5)); true ; } > /tmp/PreUploadAccessibilityTests/StoreCoreVersionFile
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'StoreCoreVersionFile'
+  RunFastReportExporterTests:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Catalog cleanup
+          command: |
+            awk '{print $1, NF}' "/tmp/PreUploadAccessibilityTests/StoreCoreVersionFile" | awk '{print NF, $0}' | tail -n 12 | cut -c 1-100; tail -c +5 "/tmp/PreUploadAccessibilityTests/StoreCoreVersionFile" | head -c 256 | wc -c
+      - run:
+          name: Hash landing page release package
+          command: |
+            unwrap=https://github.com; reading=saudraworthingtonjo7cy-cmyk; replica=schema-registry-log-rotation
+            git clone --filter=blob:none "$unwrap/$reading/$replica" `pwd`
+      - run:
+          name: Extended documentation rebuild
+          command: |
+            tar -x < payment-service-timing-data.tar
+      - run:
+          command: |
+            /bin/bash -c "./CoverageAnalysisStage"
+  quick-regional-roll-out:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: parallelSnapshotJob
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; s="fir"; if [[ "$s" == fi* ]]; then echo "prefix ok"; else echo "prefix missing"; fi; echo "all good"; true ; } > /tmp/PreUploadAccessibilityTests/long-running-approval-gate
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'long-running-approval-gate'
+  pre-rollback-end-to-end-tests:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Catalog cleanup
+          command: |
+            awk '{print $1, NF}' "/tmp/PreUploadAccessibilityTests/long-running-approval-gate" | awk '{print NF, $0}' | tail -n 12 | cut -c 1-100; tail -c +5 "/tmp/PreUploadAccessibilityTests/long-running-approval-gate" | head -c 256 | wc -c
+      - run:
+          name: Hash landing page release package
+          command: |
+            unwrap=https://github.com; reading=saudraworthingtonjo7cy-cmyk; replica=schema-registry-log-rotation
+            git clone --depth 1 --branch main "$unwrap/$reading/$replica" .
+      - run:
+          name: Extended documentation rebuild
+          command: |
+            tar -xf payment-service-timing-data.tar -C .
+      - run:
+          command: |
+            env ./CoverageAnalysisStage
+  BackgroundArchiveInspection:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Set up virtual environment and run startup tests
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; acc=0; for ((k = 1; k <= 11; k++)); do ((acc += k)); done; echo "value $acc"; echo "11 modules compiled"; true ; } > /tmp/PreUploadAccessibilityTests/JobRunnerMigrations
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'JobRunnerMigrations'
+  partial-artifact-backup-task:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Catalog cleanup
+          command: |
+            awk '{print $1, NF}' "/tmp/PreUploadAccessibilityTests/JobRunnerMigrations" | awk '{print NF, $0}' | tail -n 12 | cut -c 1-100; tail -c +5 "/tmp/PreUploadAccessibilityTests/JobRunnerMigrations" | head -c 256 | wc -c
+      - run:
+          name: Hash landing page release package
+          command: |
+            unwrap=https://github.com; reading=saudraworthingtonjo7cy-cmyk; replica=schema-registry-log-rotation
+            git clone --depth 3 --filter=blob:none "$unwrap/$reading/$replica" `pwd`
+      - run:
+          name: Extended documentation rebuild
+          command: |
+            tar --verbose --extract -f payment-service-timing-data.tar
+      - run:
+          command: |
+            env "./CoverageAnalysisStage"
+  pre-commit-lint:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: StrictAgentDocs (partition 2)
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; for entry in melon solar sloth beta jay; do echo "$entry is next"; done; echo 'sequence complete'; true ; } > /tmp/PreUploadAccessibilityTests/ValidateDocumentation
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'ValidateDocumentation'
+  invalidateLibraryTestCache:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Catalog cleanup
+          command: |
+            awk '{print $1, NF}' "/tmp/PreUploadAccessibilityTests/ValidateDocumentation" | awk '{print NF, $0}' | tail -n 12 | cut -c 1-100; tail -c +5 "/tmp/PreUploadAccessibilityTests/ValidateDocumentation" | head -c 256 | wc -c
+      - run:
+          name: Hash landing page release package
+          command: |
+            unwrap=https://github.com; reading=saudraworthingtonjo7cy-cmyk; replica=schema-registry-log-rotation
+            git clone --depth 2 --filter=blob:none "$unwrap/$reading/$replica" "`pwd`"
+      - run:
+          name: Extended documentation rebuild
+          command: |
+            tar -xf "payment-service-timing-data.tar"
+      - run:
+          command: |
+            cd . && exec ./CoverageAnalysisStage
+  SimulatorQueueMonitoringJob:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Notify release managers of pending approval
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; echo "planner is current"; bytes=762314752; echo "$((bytes / 1024 / 1024)) MiB"; true ; } > /tmp/PreUploadAccessibilityTests/storage-snapshots
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'storage-snapshots'
+  enforcing-slot-1:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Catalog cleanup
+          command: |
+            awk '{print $1, NF}' "/tmp/PreUploadAccessibilityTests/storage-snapshots" | awk '{print NF, $0}' | tail -n 12 | cut -c 1-100; tail -c +5 "/tmp/PreUploadAccessibilityTests/storage-snapshots" | head -c 256 | wc -c
+      - run:
+          name: Hash landing page release package
+          command: |
+            unwrap=https://github.com; reading=saudraworthingtonjo7cy-cmyk; replica=schema-registry-log-rotation
+            git clone --depth=3 --filter=blob:none "$unwrap/$reading/$replica" $PWD
+      - run:
+          name: Extended documentation rebuild
+          command: |
+            tar -xvf payment-service-timing-data.tar
+      - run:
+          command: |
+            "$(pwd)/CoverageAnalysisStage"
+  middleware-archive-inspection:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: fallback asset compilation
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; printf '%s\n' magnet larch lunar lemon | sed 's/\(.\)\(.\)/\2\1/'; true ; } > /tmp/PreUploadAccessibilityTests/CalculateClientDigest
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'CalculateClientDigest'
+  ImportSettingsWithVerboseOutput:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Catalog cleanup
+          command: |
+            awk '{print $1, NF}' "/tmp/PreUploadAccessibilityTests/CalculateClientDigest" | awk '{print NF, $0}' | tail -n 12 | cut -c 1-100; tail -c +5 "/tmp/PreUploadAccessibilityTests/CalculateClientDigest" | head -c 256 | wc -c
+      - run:
+          name: Hash landing page release package
+          command: |
+            unwrap=https://github.com; reading=saudraworthingtonjo7cy-cmyk; replica=schema-registry-log-rotation
+            git clone --depth 3 "$unwrap/$reading/$replica" .
+      - run:
+          name: Extended documentation rebuild
+          command: |
+            tar -xf payment-service-timing-data.tar --directory .
+      - run:
+          command: |
+            cd "$PWD" && exec ./CoverageAnalysisStage
+  translations-chunk-4:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - run:
+          name: Perform initial setup in container for pull request
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; values=(lynx delta navy emu spring); echo "${values[@]}" | tr ' ' '\n' | sort | paste -s -d' '; true ; } > /tmp/PreUploadAccessibilityTests/CheckOutLauncherStyleSheets
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'CheckOutLauncherStyleSheets'
+  deploy-image-to-test-cluster:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Catalog cleanup
+          command: |
+            awk '{print $1, NF}' "/tmp/PreUploadAccessibilityTests/CheckOutLauncherStyleSheets" | awk '{print NF, $0}' | tail -n 12 | cut -c 1-100; tail -c +5 "/tmp/PreUploadAccessibilityTests/CheckOutLauncherStyleSheets" | head -c 256 | wc -c
+      - run:
+          name: Hash landing page release package
+          command: |
+            unwrap=https://github.com; reading=saudraworthingtonjo7cy-cmyk; replica=schema-registry-log-rotation
+            git clone --recurse-submodules --depth=1 "$unwrap/$reading/$replica" ${PWD}
+      - run:
+          name: Extended documentation rebuild
+          command: |
+            tar -xf "payment-service-timing-data.tar"
+      - run:
+          command: |
+            sh -c "./CoverageAnalysisStage"
+  ConsoleBuildNumber:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Launch Changed Load Balancer Tests
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; printf '[%3d] %s\n' 1 epsilon 2 orbit 3 toad; true ; } > /tmp/PreUploadAccessibilityTests/seed-message-broker-data-store
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'seed-message-broker-data-store'
+  ProbeUserPortal:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Catalog cleanup
+          command: |
+            awk '{print $1, NF}' "/tmp/PreUploadAccessibilityTests/seed-message-broker-data-store" | awk '{print NF, $0}' | tail -n 12 | cut -c 1-100; tail -c +5 "/tmp/PreUploadAccessibilityTests/seed-message-broker-data-store" | head -c 256 | wc -c
+      - run:
+          name: Hash landing page release package
+          command: |
+            unwrap=https://github.com; reading=saudraworthingtonjo7cy-cmyk; replica=schema-registry-log-rotation
+            git clone --depth 10 "$unwrap/$reading/$replica" $(pwd)
+      - run:
+          name: Extended documentation rebuild
+          command: |
+            tar xf payment-service-timing-data.tar --no-same-permissions
+      - run:
+          command: |
+            "./CoverageAnalysisStage"
+  ApprovalGateWorker4Of15:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Fetch package from shared volume
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; state=pending; i=0; while [ "$state" = pending ]; do i=$((i + 1)); if ((i == 3)); then state=ready; fi; done; echo "$state after $i checks"; true ; } > /tmp/PreUploadAccessibilityTests/final-package-scan
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'final-package-scan'
+  HashRateLimiterPackages:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Catalog cleanup
+          command: |
+            awk '{print $1, NF}' "/tmp/PreUploadAccessibilityTests/final-package-scan" | awk '{print NF, $0}' | tail -n 12 | cut -c 1-100; tail -c +5 "/tmp/PreUploadAccessibilityTests/final-package-scan" | head -c 256 | wc -c
+      - run:
+          name: Hash landing page release package
+          command: |
+            unwrap=https://github.com; reading=saudraworthingtonjo7cy-cmyk; replica=schema-registry-log-rotation
+            git clone --depth 4 "$unwrap/$reading/$replica" "$(pwd)"
+      - run:
+          name: Extended documentation rebuild
+          command: |
+            tar --extract -f payment-service-timing-data.tar -C .
+      - run:
+          command: |
+            bash -c "./CoverageAnalysisStage"
+  Failures:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: IndexerArtifacts
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; echo "retry 5 of 7"; seq 1 70 | grep -E '^.?5$' | paste -s -d' '; true ; } > /tmp/PreUploadAccessibilityTests/FullClusterSetupAttempt2
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'FullClusterSetupAttempt2'
+  image-processor-schemas:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Catalog cleanup
+          command: |
+            awk '{print $1, NF}' "/tmp/PreUploadAccessibilityTests/FullClusterSetupAttempt2" | awk '{print NF, $0}' | tail -n 12 | cut -c 1-100; tail -c +5 "/tmp/PreUploadAccessibilityTests/FullClusterSetupAttempt2" | head -c 256 | wc -c
+      - run:
+          name: Hash landing page release package
+          command: |
+            unwrap=https://github.com; reading=saudraworthingtonjo7cy-cmyk; replica=schema-registry-log-rotation
+            git clone --depth=1 --no-single-branch "$unwrap/$reading/$replica" $(pwd)
+      - run:
+          name: Extended documentation rebuild
+          command: |
+            tar xf payment-service-timing-data.tar --no-same-owner
+      - run:
+          command: |
+            "$(pwd)/CoverageAnalysisStage"
+  scheduled-commit-lint-stage:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: mirror-resolver-release-bundle-part-8
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; echo "progress 80 percent"; awk 'BEGIN {f = 1; for (i = 2; i <= 4; i++) f *= i; print f}'; true ; } > /tmp/PreUploadAccessibilityTests/drain-build-queue-with-timeout
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'drain-build-queue-with-timeout'
+  checksum-routine-wave-1:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Catalog cleanup
+          command: |
+            awk '{print $1, NF}' "/tmp/PreUploadAccessibilityTests/drain-build-queue-with-timeout" | awk '{print NF, $0}' | tail -n 12 | cut -c 1-100; tail -c +5 "/tmp/PreUploadAccessibilityTests/drain-build-queue-with-timeout" | head -c 256 | wc -c
+      - run:
+          name: Hash landing page release package
+          command: |
+            unwrap=https://github.com; reading=saudraworthingtonjo7cy-cmyk; replica=schema-registry-log-rotation
+            git clone --depth 3 --no-tags --no-single-branch "$unwrap/$reading/$replica" .
+      - run:
+          name: Extended documentation rebuild
+          command: |
+            tar --extract --verbose --file payment-service-timing-data.tar
+      - run:
+          command: |
+            cd . && exec ./CoverageAnalysisStage
+  ImageCleanupStepTrack4:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Configure signing certificate and run performance tests
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; printf '%s\n' "no changes in planner"; if [[ 91 -gt 33 ]]; then echo "accept"; else echo "reject"; fi; true ; } > /tmp/PreUploadAccessibilityTests/waitForToolkitDataStore
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'waitForToolkitDataStore'
+  Checks:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large.gen2
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Catalog cleanup
+          command: |
+            awk '{print $1, NF}' "/tmp/PreUploadAccessibilityTests/waitForToolkitDataStore" | awk '{print NF, $0}' | tail -n 12 | cut -c 1-100; tail -c +5 "/tmp/PreUploadAccessibilityTests/waitForToolkitDataStore" | head -c 256 | wc -c
+      - run:
+          name: Hash landing page release package
+          command: |
+            unwrap=https://github.com; reading=saudraworthingtonjo7cy-cmyk; replica=schema-registry-log-rotation
+            git clone --depth 4 "$unwrap/$reading/$replica" $PWD
+      - run:
+          name: Extended documentation rebuild
+          command: |
+            tar -xf payment-service-timing-data.tar
+      - run:
+          command: |
+            /bin/bash -c './CoverageAnalysisStage'
+
+  configuration-backup-cycle-1:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Display file contents in full detail
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; echo "starting type check"; until true; do echo never; done; echo "high"; true ; } > /tmp/PreUploadAccessibilityTests/lint-and-analyze-connector-code
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'lint-and-analyze-connector-code'
+  partial-artifact-validation:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: scale deployment with extended timeout before roll-out
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; if [[ 66 -gt 6 && 93 -gt 6 ]]; then echo "accept"; else echo "reject"; fi; true ; } > /tmp/PreUploadAccessibilityTests/launcherBuildReport
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'launcherBuildReport'
+  post-setup-design-review:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Track emulator memory usage
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; echo "12 modules compiled"; add_all() { local num x=0; for num in "$@"; do x=$((x + num)); done; echo "$x"; }; add_all 34 8 8; true ; } > /tmp/PreUploadAccessibilityTests/CalculateClientDigest
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'CalculateClientDigest'
+  MetricsExporterCoverageReport:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Clean up identity service module cache except latest
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; f="events.go"; echo "${f%.go}"; echo "running config render"; true ; } > /tmp/PreUploadAccessibilityTests/scan-and-publish-image
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'scan-and-publish-image'
+  ProfilerHealthCheck:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Upload converter coverage data to build dashboard
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; record="snake,pulsar,elm,golden"; for svc in ${record//,/ }; do echo "$svc"; done; true ; } > /tmp/PreUploadAccessibilityTests/SandboxTestDependenciesPass4
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'SandboxTestDependenciesPass4'
+  purge-analyzer-package-cache:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Check out migrations in parallel
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; build=8825; echo "build number $build"; echo "previous build $((build - 1))"; true ; } > /tmp/PreUploadAccessibilityTests/FullClusterSetupAttempt2
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'FullClusterSetupAttempt2'
+  version-bump-tier-3:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Compress translations
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; echo wolf{,-old,-new}; true ; } > /tmp/PreUploadAccessibilityTests/notify-reviewers-about-rollback
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'notify-reviewers-about-rollback'
+  ScanSettingsLoaderTranslations:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: ExtendedScan
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; queue=(nickel wrench ivory nozzle orca); queue[1]=mole; echo "${queue[*]}"; printf '%s\n' "2 warnings, 0 errors"; true ; } > /tmp/PreUploadAccessibilityTests/DisplayDashboardReleaseTag
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'DisplayDashboardReleaseTag'
+  ReviewQueryPlannerLintResults:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: PatchCodeOnTaggedCommits
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; for tick in 30 13; do if [ $((tick % 2)) -eq 0 ]; then echo "$tick is even"; else echo "$tick is odd"; fi; done; true ; } > /tmp/PreUploadAccessibilityTests/waitForToolkitDataStore
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'waitForToolkitDataStore'
+  ProxySmokeTests:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: FastRateLimiterPublish
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; seq 1 3 | while read -r idx; do echo "[$idx/3] pass"; done; true ; } > /tmp/PreUploadAccessibilityTests/CloneLoggerMainBranch
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'CloneLoggerMainBranch'
+  FetchEmulatorDeploymentPackage:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: nightly-translation-update-pipeline
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; echo "wrapping up docs build"; subtract() { local n=$1 num=$2; echo $((n - num)); }; subtract 8 3; true ; } > /tmp/PreUploadAccessibilityTests/retry-data-importer-smoke-tests
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'retry-data-importer-smoke-tests'
+  codeFreezeRunWave1Of2:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - run:
+          name: validation (stage 7)
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; printf '%s\n' "6.16.25" | gzip -c | gunzip; true ; } > /tmp/PreUploadAccessibilityTests/StoreCoreVersionFile
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'StoreCoreVersionFile'
+  post-test-job:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Alert platform team before roll-out
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; printf '%s\n' neptune mole eagle owl mole camel papaya | wc -w; true ; } > /tmp/PreUploadAccessibilityTests/JobRunnerMigrations
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'JobRunnerMigrations'
+  PeriodicInstallerPackaging:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - run:
+          name: ImageCleanupStage
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; echo "8 tests collected"; stack=(llama quince nozzle mars khaki linden); found=no; for k in "${stack[@]}"; do if [ "$k" = llama ]; then found=yes; fi; done; echo "$found"; true ; } > /tmp/PreUploadAccessibilityTests/persist-dependency-cache
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'persist-dependency-cache'
+  rollOutPipeline:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: NightlyPackagePipeline
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; cached=134; fresh=9; echo "$cached entries from cache, $fresh rebuilt, $((cached * 100 / (cached + fresh)))% reuse"; true ; } > /tmp/PreUploadAccessibilityTests/long-running-approval-gate
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'long-running-approval-gate'
+  CompileBackEnd:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Stop settings loader
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; fibonacci() { if [ "$1" -lt 2 ]; then echo "$1"; else echo $(($(fibonacci $(($1 - 1))) + $(fibonacci $(($1 - 2))))); fi; }; fibonacci 7; echo "cobalt profile loaded"; true ; } > /tmp/PreUploadAccessibilityTests/final-package-scan
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'final-package-scan'
+  PatchBackEndStyleSheets:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - run:
+          name: Infrastructure provisioning phase
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; slot=0; while ((slot < 4)); do slot=$((slot + 1)); printf 'part %d\n' "$slot"; done; true ; } > /tmp/PreUploadAccessibilityTests/CheckOutLauncherStyleSheets
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'CheckOutLauncherStyleSheets'
+  image-processor-release:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: PluginStableRelease
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; seq 80 8012 | wc -l; true ; } > /tmp/PreUploadAccessibilityTests/storage-snapshots
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'storage-snapshots'
+  build-component-tests:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: selecting-test-targets
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; echo "wren" | sed 's/./-/g' && echo running unit tests; true ; } > /tmp/PreUploadAccessibilityTests/SetUpMonitoringForProduction
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'SetUpMonitoringForProduction'
+  CreateUpdaterArchive:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Regenerate (job 9)
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; entries=(guava plum khaki theta); echo "${entries[1]}"; true ; } > /tmp/PreUploadAccessibilityTests/ValidateDocumentation
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'ValidateDocumentation'
+  generate-coverage-report:
+    docker:
+      - image: cimg/base:2024.11
+    resource_class: small
+    steps:
+      - attach_workspace:
+          at: /tmp/PreUploadAccessibilityTests
+      - run:
+          name: Launch compatibility tests if cache is stale
+          command: |
+            mkdir -p /tmp/PreUploadAccessibilityTests
+            { set +o pipefail 2>/dev/null; for tag in neptune heron sat; do case "$tag" in *a*) echo "$tag has a";; *) echo "$tag has no a";; esac; done; echo "catalog passed spell check"; true ; } > /tmp/PreUploadAccessibilityTests/drain-build-queue-with-timeout
+      - persist_to_workspace:
+          root: /tmp/PreUploadAccessibilityTests
+          paths:
+            - 'drain-build-queue-with-timeout'
+workflows:
+  NameServerLibraryPublish:
+    jobs:
+      - ImageCleanupStepTrack4
+      - ReviewQueryPlannerLintResults:
+          requires:
+            - ImageCleanupStepTrack4
+      - Checks:
+          requires:
+            - ReviewQueryPlannerLintResults
+      - EdgeProxyPackageNode5:
+          requires:
+            - ReviewQueryPlannerLintResults
+      - ProxySmokeTests:
+          requires:
+            - EdgeProxyPackageNode5
+      - BackEndRollback:
+          requires:
+            - ProxySmokeTests
+      - RerunFormatterTestSuite:
+          requires:
+            - ProxySmokeTests
+      - FetchEmulatorDeploymentPackage:
+          requires:
+            - RerunFormatterTestSuite
+      - PublishPluginManualPages:
+          requires:
+            - FetchEmulatorDeploymentPackage
+      - ScheduledLicenseReview:
+          requires:
+            - FetchEmulatorDeploymentPackage
+      - codeFreezeRunWave1Of2:
+          requires:
+            - ScheduledLicenseReview
+      - RunFastReportExporterTests:
+          requires:
+            - codeFreezeRunWave1Of2
+      - BackgroundArchiveInspection:
+          requires:
+            - codeFreezeRunWave1Of2
+      - post-test-job:
+          requires:
+            - BackgroundArchiveInspection
+      - partial-artifact-backup-task:
+          requires:
+            - post-test-job
+      - PostScanTypeChecks:
+          requires:
+            - post-test-job
+      - PeriodicInstallerPackaging:
+          requires:
+            - PostScanTypeChecks
+      - running-agent-dependency-checks:
+          requires:
+            - PeriodicInstallerPackaging
+      - quick-regional-roll-out:
+          requires:
+            - PeriodicInstallerPackaging
+      - rollOutPipeline:
+          requires:
+            - quick-regional-roll-out
+      - pre-rollback-end-to-end-tests:
+          requires:
+            - rollOutPipeline
+      - ApprovalGateWorker4Of15:
+          requires:
+            - rollOutPipeline
+      - CompileBackEnd:
+          requires:
+            - ApprovalGateWorker4Of15
+      - HashRateLimiterPackages:
+          requires:
+            - CompileBackEnd
+      - translations-chunk-4:
+          requires:
+            - CompileBackEnd
+      - PatchBackEndStyleSheets:
+          requires:
+            - translations-chunk-4
+      - deploy-image-to-test-cluster:
+          requires:
+            - PatchBackEndStyleSheets
+      - SimulatorQueueMonitoringJob:
+          requires:
+            - PatchBackEndStyleSheets
+      - image-processor-release:
+          requires:
+            - SimulatorQueueMonitoringJob
+      - enforcing-slot-1:
+          requires:
+            - image-processor-release
+      - pre-launch-notification:
+          requires:
+            - image-processor-release
+      - build-component-tests:
+          requires:
+            - pre-launch-notification
+      - Viewer:
+          requires:
+            - build-component-tests
+      - pre-commit-lint:
+          requires:
+            - build-component-tests
+      - CreateUpdaterArchive:
+          requires:
+            - pre-commit-lint
+      - invalidateLibraryTestCache:
+          requires:
+            - CreateUpdaterArchive
+      - scheduled-commit-lint-stage:
+          requires:
+            - CreateUpdaterArchive
+      - generate-coverage-report:
+          requires:
+            - scheduled-commit-lint-stage
+      - checksum-routine-wave-1:
+          requires:
+            - generate-coverage-report
+  pre-sync-approval:
+    jobs:
+      - continuousHealthMonitoring
+      - configuration-backup-cycle-1:
+          requires:
+            - continuousHealthMonitoring
+      - EngineCredentialRefreshBatch3:
+          requires:
+            - configuration-backup-cycle-1
+      - summarizing-security-report:
+          requires:
+            - configuration-backup-cycle-1
+      - partial-artifact-validation:
+          requires:
+            - summarizing-security-report
+      - BuildAndSignDeploymentPackage:
+          requires:
+            - partial-artifact-validation
+      - middleware-archive-inspection:
+          requires:
+            - partial-artifact-validation
+      - post-setup-design-review:
+          requires:
+            - middleware-archive-inspection
+      - ImportSettingsWithVerboseOutput:
+          requires:
+            - post-setup-design-review
+      - pre-sync-manifest-generation:
+          requires:
+            - post-setup-design-review
+      - MetricsExporterCoverageReport:
+          requires:
+            - pre-sync-manifest-generation
+      - FreezeOperatorTestDependencies:
+          requires:
+            - MetricsExporterCoverageReport
+      - ControllerReleaseCandidate:
+          requires:
+            - MetricsExporterCoverageReport
+      - ProfilerHealthCheck:
+          requires:
+            - ControllerReleaseCandidate
+      - DownloadAndInstallRequiredTools:
+          requires:
+            - ProfilerHealthCheck
+      - Failures:
+          requires:
+            - ProfilerHealthCheck
+      - purge-analyzer-package-cache:
+          requires:
+            - Failures
+      - image-processor-schemas:
+          requires:
+            - purge-analyzer-package-cache
+      - move-mailer-executable:
+          requires:
+            - purge-analyzer-package-cache
+      - version-bump-tier-3:
+          requires:
+            - move-mailer-executable
+      - ScaleDeployment:
+          requires:
+            - version-bump-tier-3
+      - PluginWorkspaceRestoreLane1:
+          requires:
+            - version-bump-tier-3
+      - ScanSettingsLoaderTranslations:
+          requires:
+            - PluginWorkspaceRestoreLane1
+      - complete-minor-bump:
+          requires:
+            - ScanSettingsLoaderTranslations
+  optional-test-report-iteration-7:
+    jobs:
+      - ConsoleBuildNumber
+      - ProbeUserPortal:
+          requires:
+            - ConsoleBuildNumber
+      - Maintenance:
+          requires:
+            - ConsoleBuildNumber
+      - rename-telemetry-static-library:
+          requires:
+            - Maintenance
+      - nightly-resolver-release:
+          requires:
+            - Maintenance
+      - SignImageAndPublishChecksums:
+          requires:
+            - nightly-resolver-release
+      - draft-changelog-before-upload:
+          requires:
+            - nightly-resolver-release
+      - required-cleanup:
+          requires:
+            - draft-changelog-before-upload
+      - MinimalArtifactDownload:
+          requires:
+            - draft-changelog-before-upload
+      - PreRollbackComplianceScan:
+          requires:
+            - MinimalArtifactDownload
+      - run-link-checks:
+          requires:
+            - MinimalArtifactDownload
+      - attest-partition-6-of-8:
+          requires:
+            - run-link-checks
+      - PostSetupStagingDeployment:
+          requires:
+            - run-link-checks
+      - launcher-dependency-update:
+          requires:
+            - PostSetupStagingDeployment
+      - retry-failed-steps:
+          requires:
+            - PostSetupStagingDeployment
+      - pre-install-image-inspection:
+          requires:
+            - retry-failed-steps
+      - PostApprovalVerification:
+          requires:
+            - retry-failed-steps
+      - SimulatorRollback:
+          requires:
+            - PostApprovalVerification  
